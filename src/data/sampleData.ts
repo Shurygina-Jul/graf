@@ -1,6 +1,6 @@
-import type { ChartSeries } from '../types';
+import type { Series } from '@/types/chart';
 
-const days = (count: number, start: Date): number[] =>
+const days = (count: number, start: Date) =>
   Array.from({ length: count }, (_, i) => {
     const d = new Date(start);
     d.setDate(d.getDate() + i);
@@ -9,16 +9,16 @@ const days = (count: number, start: Date): number[] =>
 
 const timestamps = days(14, new Date(2026, 5, 1));
 
-export const sampleSeries: [ChartSeries, ChartSeries, ChartSeries, ChartSeries] = [
+/** Данные с формой кривых близкой к референсу; 12.06 — точка из тултипа скриншота */
+export const sampleSeries: [Series, Series, Series, Series] = [
   {
     id: 'cost',
     name: 'Cost',
     type: 'area',
     format: 'currency',
-    color: '#D4A82A',
     data: timestamps.map((x, i) => ({
       x,
-      y: [120, 95, 140, 110, 88, 130, 105, 75, 115, 98, 135, 108, 92, 125][i],
+      y: [82, 68, 95, 72, 58, 88, 65, 52, 78, 62, 90, 44.36, 70, 85][i],
     })),
   },
   {
@@ -29,7 +29,7 @@ export const sampleSeries: [ChartSeries, ChartSeries, ChartSeries, ChartSeries] 
     color: '#3A8F5C',
     data: timestamps.map((x, i) => ({
       x,
-      y: [142, 155, 148, 161, 158, 170, 165, 152, 168, 161, 175, 163, 159, 172][i],
+      y: [138, 148, 145, 152, 150, 158, 155, 142, 156, 154, 162, 161.47, 158, 165][i],
     })),
   },
   {
@@ -40,7 +40,7 @@ export const sampleSeries: [ChartSeries, ChartSeries, ChartSeries, ChartSeries] 
     color: '#7B2FD4',
     data: timestamps.map((x, i) => ({
       x,
-      y: [28, 32, 30, 36, 34, 38, 35, 29, 37, 36, 40, 33, 31, 39][i],
+      y: [24, 28, 26, 32, 30, 34, 31, 25, 33, 32, 37, 36, 30, 35][i],
     })),
   },
   {
@@ -51,7 +51,7 @@ export const sampleSeries: [ChartSeries, ChartSeries, ChartSeries, ChartSeries] 
     color: '#4A7FD4',
     data: timestamps.map((x, i) => ({
       x,
-      y: [4.2, 3.8, 4.5, 3.2, 3.6, 2.9, 3.4, 4.1, 3.0, 3.2, 2.8, 3.5, 3.9, 3.1][i],
+      y: [4.2, 3.8, 4.5, 3.2, 3.6, 2.9, 3.4, 4.1, 3.0, 3.2, 2.8, 3.15, 3.5, 3.1][i],
     })),
   },
 ];

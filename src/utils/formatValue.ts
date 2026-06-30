@@ -1,16 +1,16 @@
-import type { ChartSeries } from '../types';
+import type { ValueFormat } from '@/types/chart';
 
-export function formatValue(
-  value: number | undefined,
-  format: ChartSeries['format'] = 'integer',
-): string {
+export function formatValue(value: number | undefined, format: ValueFormat = 'integer'): string {
   if (value === undefined || Number.isNaN(value)) {
     return '—';
   }
 
   switch (format) {
     case 'currency':
-      return `$${value.toLocaleString('en-US', { maximumFractionDigits: value < 10 ? 2 : 0 })}`;
+      return `$${value.toLocaleString('en-US', {
+        minimumFractionDigits: value < 100 ? 2 : 0,
+        maximumFractionDigits: value < 100 ? 2 : 0,
+      })}`;
     case 'percent':
       return `${value.toLocaleString('en-US', { maximumFractionDigits: 2 })}%`;
     case 'text':
